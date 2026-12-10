@@ -1,356 +1,313 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, Copy, Check, Send, Cpu, Globe, Zap, Code } from "lucide-react";
+import {
+  useState,
+  type FormEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
+import { ArrowUpRight, Check, Copy, Send, Terminal } from "lucide-react";
 
-/* ──────────────── Types ──────────────── */
-type Command = {
-  id: string;
-  label: string;
-  input: string;
-  output: string;
-  icon: React.ElementType;
-  color: "cyan" | "amber";
+const EMAIL = "hello@neuralglass.dev";
+const SOCIALS = [
+  { label: "GitHub", url: "https://github.com/" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/" },
+];
+const PRESETS = ["whoami", "stack --ai", "architecture", "contact"];
+
+const RESPONSES: Record<string, string> = {
+  whoami:
+    "Full Stack AI Engineer.\nI connect applied AI, product engineering, and reliable systems.",
+  "stack --ai":
+    "AI: retrieval, evaluation, agent workflows\nProduct: TypeScript, Next.js, React\nSystems: Python, PostgreSQL, Redis, cloud + GPU",
+  architecture:
+    "Observe → retrieve → reason → verify → respond.\nHuman review stays in the loop wherever the decision needs it.",
+  contact: `Email: ${EMAIL}\nStatus: open to thoughtful collaborations.`,
+  help: "Try: whoami · stack --ai · architecture · contact",
 };
 
-interface TerminalLine {
-  type: "prompt" | "input" | "output" | "cursor";
-  text: string;
-  color: string;
+interface Entry {
+  command: string;
+  response: string;
 }
 
-/* ──────────────── Constants ──────────────── */
-const PRESET_COMMANDS: Command[] = [
-  {
-    id: "whoami",
-    label: "whoami",
-    input: "whoami",
-    output:
-      "┌─────────────────────────────────────────────────┐\n" +
-      "│  Full Stack AI Engineer                          │\n" +
-      "│  🧠 Neural Architect · 🔧 Systems Builder        │\n" +
-      "│  📡 Available for AI & Full Stack Roles          │\n" +
-      "└─────────────────────────────────────────────────┘",
-    icon: Cpu,
-    color: "cyan",
-  },
-  {
-    id: "stack",
-    label: "stack --ai",
-    input: "stack --ai",
-    output:
-      "┌─────────────────────────────────────────────────┐\n" +
-      "│  AI Stack: OpenAI, LangGraph, Whisper, CLIP     │\n" +
-      "│  Data: VectorDB, Redis, PostgreSQL, DuckDB       │\n" +
-      "│  Infra: Docker, K8s, Vercel, Next.js            │\n" +
-      "│  Visual: Three.js, R3F, Framer Motion           │\n" +
-      "└─────────────────────────────────────────────────┘",
-    icon: Zap,
-    color: "cyan",
-  },
-  {
-    id: "architecture",
-    label: "architecture",
-    input: "architecture",
-    output:
-      "┌─────────────────────────────────────────────────┐\n" +
-      "│  Neural Core · Edge Mesh · Kinetic UI           │\n" +
-      "│  LLM Pipeline · P2P Grid · 60fps Physics        │\n" +
-      "│  Sub-200ms Latency · 94% Accuracy               │\n" +
-      "│  120K req/s · <50ms p95                        │\n" +
-      "└─────────────────────────────────────────────────┘",
-    icon: Globe,
-    color: "amber",
-  },
-  {
-    id: "contact",
-    label: "contact",
-    input: "contact",
-    output:
-      "┌─────────────────────────────────────────────────┐\n" +
-      "│  ✉  hello@neuralglass.dev                       │\n" +
-      "│  🔗 github.com/neuralglass                      │\n" +
-      "│  🌐 neuralglass.dev                             │\n" +
-      "│  📍 San Francisco · Remote                      │\n" +
-      "└─────────────────────────────────────────────────┘",
-    icon: Code,
-    color: "amber",
-  },
-];
-
-/* ──────────────── Helpers ──────────────── */
-function copyToClipboard(text: string) {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).catch(() => {});
-  }
-}
-
-/* ──────────────── Terminal Line ──────────────── */
-function TerminalLineContent({ text, type, color }: { text: string; type: TerminalLine["type"]; color: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -12 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.3 }}
-      className={`font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words ${
-        type === "cursor" ? "inline-block w-2 h-4 bg-cyan animate-pulse" : ""
-      }`}
-      style={type === "cursor" ? { color } : undefined}
-    >
-      {type !== "cursor" && <span style={{ color }}>{text}</span>}
-    </motion.div>
-  );
-}
-
-/* ──────────────── Command Panel ──────────────── */
-function CommandPanel({
-  command,
-  onRun,
+function EngineerPass({
+  copyStatus,
   onCopy,
-  isRunning,
 }: {
-  command: Command;
-  onRun: () => void;
-  onCopy: () => void;
-  isRunning: boolean;
+  copyStatus: string;
+  onCopy: (label: string, value: string) => void;
 }) {
-  const Icon = command.icon;
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const tiltX = useSpring(rawX, { stiffness: 150, damping: 18, mass: 0.45 });
+  const tiltY = useSpring(rawY, { stiffness: 150, damping: 18, mass: 0.45 });
+  const foilRawX = useMotionValue(50);
+  const foilRawY = useMotionValue(50);
+  const foilX = useSpring(foilRawX, { stiffness: 90, damping: 20 });
+  const foilY = useSpring(foilRawY, { stiffness: 90, damping: 20 });
+  const foil = useMotionTemplate`radial-gradient(circle at ${foilX}% ${foilY}%, rgba(232, 93, 4, 0.3), rgba(212, 175, 55, 0.11) 26%, transparent 62%)`;
+
+  const trackPointer = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    rawX.set((0.5 - y) * 12);
+    rawY.set((x - 0.5) * 14);
+    foilRawX.set(x * 100);
+    foilRawY.set(y * 100);
+  };
+
+  const resetTilt = () => {
+    rawX.set(0);
+    rawY.set(0);
+    foilRawX.set(50);
+    foilRawY.set(50);
+  };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className={`relative overflow-hidden rounded-xl border border-white/5 bg-white/[0.02] p-5 ${
-        isRunning ? "animate-pulse" : ""
-      }`}
+    <motion.article
+      className="engineer-pass"
+      style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1000 }}
+      onPointerMove={trackPointer}
+      onPointerLeave={resetTilt}
     >
-      {/* Header */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2.5">
-          <div className={`w-2 h-2 rounded-full bg-${command.color}`}></div>
-          <span className="font-mono text-[11px] font-semibold tracking-wide text-slate/60">
-            {command.label}
-          </span>
+      <div className="engineer-pass-inner">
+        <motion.div className="engineer-pass-foil" style={{ background: foil }} aria-hidden="true" />
+        <div className="relative z-10">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="font-mono text-[0.56rem] uppercase tracking-[0.16em] text-accent">
+                Studio access / 001
+              </p>
+              <p className="mt-2 font-mono text-[0.52rem] uppercase tracking-[0.12em] text-muted">
+                Independent practice
+              </p>
+            </div>
+            <span className="pass-chip">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(232,93,4,.8)]" />
+              Available
+            </span>
+          </div>
+
+          <div className="mt-8 border-y border-line py-5">
+            <p className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-muted">
+              Identity / role
+            </p>
+            <h3 className="mt-2 font-display text-2xl font-medium leading-tight tracking-[-0.05em] text-ink">
+              Full Stack
+              <br />
+              AI Engineer
+            </h3>
+          </div>
+
+          <div className="mt-5 flex items-center justify-between gap-3">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="focus-ring min-w-0 truncate font-mono text-[0.59rem] text-ink transition-colors hover:text-accent"
+            >
+              {EMAIL}
+            </a>
+            <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-muted">
+              Contact key
+            </span>
+          </div>
+
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={() => onCopy("Email", EMAIL)}
+              className="pass-action focus-ring"
+            >
+              {copyStatus === "Email copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+              Email
+            </button>
+            {SOCIALS.map((social) => (
+              <button
+                key={social.label}
+                type="button"
+                onClick={() => onCopy(social.label, social.url)}
+                className="pass-action focus-ring"
+              >
+                {copyStatus === `${social.label} copied` ? (
+                  <Check aria-hidden="true" />
+                ) : (
+                  <Copy aria-hidden="true" />
+                )}
+                {social.label}
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite" className="mt-3 min-h-4 font-mono text-[0.52rem] text-muted">
+            {copyStatus}
+          </p>
         </div>
-        <button
-          onClick={onCopy}
-          className="p-1.5 rounded-md border border-white/10 bg-white/[0.02] text-slate/50 hover:text-cyan hover:border-cyan/30 transition-colors"
-          title="Copy to clipboard"
-        >
-          <Copy className="w-3.5 h-3.5" />
-        </button>
       </div>
-
-      {/* Input */}
-      <div className="mb-3">
-        <span className="text-cyan/60 font-mono text-[11px]">$ </span>
-        <span className="font-mono text-[13px] text-cyan/80">{command.input}</span>
-      </div>
-
-      {/* Output */}
-      <AnimatePresence mode="wait">
-        {isRunning ? (
-          <motion.div
-            key="running"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="font-mono text-[13px] text-slate/40">
-              _ processing...
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="output"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="font-mono text-[13px] text-slate/70 leading-relaxed whitespace-pre-wrap">
-              {command.output}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Send button */}
-      <button
-        onClick={onRun}
-        disabled={isRunning}
-        className="mt-3 w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg
-          border border-white/10 bg-white/[0.02] text-[11px] font-mono font-medium
-          text-slate/50 hover:text-cyan hover:border-cyan/30 transition-all disabled:opacity-40"
-      >
-        <Send className="w-3 h-3" />
-        {isRunning ? "Running..." : "Execute →"}
-      </button>
-    </motion.div>
+    </motion.article>
   );
 }
 
-/* ──────────────── Command Terminal Section ──────────────── */
 export default function CommandTerminal() {
-  const [history, setHistory] = useState<TerminalLine[]>([]);
+  const [terminalOpen, setTerminalOpen] = useState(true);
   const [input, setInput] = useState("");
-  const [running, setRunning] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const handlePresetRun = useCallback(
-    (command: Command) => {
-      if (running) return;
-      setRunning(true);
-      setCopied(false);
-
-      setHistory((prev) => [
-        ...prev,
-        { type: "prompt", text: `$ ${command.input}`, color: "#00F0FF" },
-      ]);
-
-      // Simulate processing delay
-      setTimeout(() => {
-        setHistory((prev) => [
-          ...prev,
-          { type: "output", text: command.output, color: "#8A8F98" },
-        ]);
-        setRunning(false);
-      }, 800);
+  const [history, setHistory] = useState<Entry[]>([
+    {
+      command: "whoami",
+      response: RESPONSES.whoami,
     },
-    [running]
-  );
+  ]);
+  const [copyStatus, setCopyStatus] = useState("");
 
-  const handleCopy = useCallback(() => {
-    const text = history
-      .filter((h) => h.type !== "cursor")
-      .map((h) => h.text)
-      .join("\n");
-    copyToClipboard(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }, [history]);
+  const runCommand = (rawCommand: string) => {
+    const command = rawCommand.trim().replace(/^\$\s*/, "");
+    if (!command) return;
 
-  const handleCustomSubmit = useCallback(
-    (e: React.FormEvent) => {
-      e.preventDefault();
-      if (!input.trim() || running) return;
-      setRunning(true);
-      setCopied(false);
+    const response =
+      RESPONSES[command.toLowerCase()] ??
+      `No live model is connected to this portfolio terminal.\nFor a real conversation, try: ${EMAIL}`;
+    setHistory((current) => [...current, { command, response }].slice(-8));
+    setInput("");
+  };
 
-      setHistory((prev) => [
-        ...prev,
-        { type: "prompt", text: `$ ${input.trim()}`, color: "#00F0FF" },
-      ]);
+  const submitCommand = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    runCommand(input);
+  };
 
-      setTimeout(() => {
-        const response = `┌──────────────────────────────────────────────┐\n│  [AI Response Engine]                         │\n│  Processing: "${input.trim()}"                │\n│  Status: ANALYZING...                         │\n│  Latency: 2.4ms · Tokens: 128                 │\n└──────────────────────────────────────────────┘`;
-        setHistory((prev) => [
-          ...prev,
-          { type: "output", text: response, color: "#8A8F98" },
-        ]);
-        setInput("");
-        setRunning(false);
-      }, 1000);
-    },
-    [input, running]
-  );
+  const copyToClipboard = async (label: string, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopyStatus(`${label} copied`);
+    } catch {
+      setCopyStatus(`Copy unavailable — ${label}: ${value}`);
+    }
+  };
 
   return (
-    <section id="terminal" className="relative z-10 px-6 md:px-12 py-24">
-      <div className="max-w-4xl mx-auto">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
-          className="mb-12"
-        >
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-4">
-            Command Terminal
+    <section
+      id="contact"
+      className="studio-board studio-board-contact scroll-mt-24 mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+    >
+      <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-24">
+        <div>
+          <p className="studio-board-index eyebrow text-accent">04 / Contact</p>
+          <h2 className="mt-5 max-w-xl font-display text-4xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-7xl">
+            Have a good problem?
           </h2>
-          <div className="w-16 h-[1px] bg-gradient-to-r from-cyan to-amber" />
-        </motion.div>
+          <p className="mt-6 max-w-md text-sm leading-6 text-muted sm:text-base sm:leading-7">
+            I’m open to building ambitious AI products with teams who care about
+            thoughtful engineering and useful outcomes.
+          </p>
 
-        {/* Terminal window */}
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="glass-lg p-6 md:p-8"
-        >
-          {/* Window controls */}
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-3">
-              <div className="w-3 h-3 rounded-full bg-red-500/80" />
-              <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-              <div className="w-3 h-3 rounded-full bg-green-500/80" />
-              <span className="ml-3 font-mono text-[11px] text-slate/50 tracking-wide uppercase">
-                neural-shell
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-cyan" />
-              <span className="text-[10px] text-slate/50 font-mono tracking-widest uppercase">
-                live
-              </span>
-            </div>
+          <p className="mt-9 eyebrow">Engineer identity pass</p>
+          <div className="mt-4">
+            <EngineerPass copyStatus={copyStatus} onCopy={copyToClipboard} />
           </div>
 
-          {/* Terminal body */}
-          <div className="min-h-[260px] flex flex-col">
-            {/* History */}
-            <div className="flex-1 overflow-y-auto max-h-[260px] pr-2 space-y-2">
-              {history.map((line, i) => (
-                <TerminalLineContent key={i} text={line.text} type={line.type} color={line.color} />
-              ))}
-              {running && (
-                <div className="flex items-center gap-2 font-mono text-[13px] text-cyan/40">
-                  <span className="w-2 h-2 rounded-full bg-cyan animate-pulse" />
-                  {input || "processing..."}
-                </div>
-              )}
-            </div>
-
-            {/* Input bar */}
-            <form onSubmit={handleCustomSubmit} className="mt-4 flex items-center gap-3">
-              <span className="text-cyan/60 font-mono text-[13px]">$</span>
-              <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                disabled={running}
-                placeholder="Type a command or press a preset..."
-                className="flex-1 bg-transparent text-[13px] font-mono text-titanium placeholder:text-slate/30
-                  border-none outline-none focus:ring-0"
-              />
-              <button
-                type="submit"
-                disabled={!input.trim() || running}
-                className="px-3 py-1.5 rounded-md bg-cyan/10 text-cyan hover:bg-cyan/20
-                  transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          <div className="mt-5 flex gap-6 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted">
+            {SOCIALS.map((social) => (
+              <a
+                key={social.label}
+                href={social.url}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring inline-flex items-center gap-1.5 transition-colors hover:text-ink"
               >
-                <Send className="w-4 h-4" />
-              </button>
-            </form>
+                {social.label} <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+              </a>
+            ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Preset commands */}
-        <div className="mt-8 grid md:grid-cols-2 gap-4">
-          {PRESET_COMMANDS.map((cmd) => (
-            <CommandPanel
-              key={cmd.id}
-              command={cmd}
-              onRun={() => handlePresetRun(cmd)}
-              onCopy={handleCopy}
-              isRunning={running}
-            />
-          ))}
+        <div id="terminal" className="scroll-mt-24 border border-line bg-surface">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
+            <div className="flex items-center gap-2.5">
+              <Terminal aria-hidden="true" className="h-4 w-4 text-accent" />
+              <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-ink">
+                Studio / terminal
+              </span>
+              <span className="hidden font-mono text-[0.55rem] text-muted sm:inline">
+                LOCAL DEMO
+              </span>
+            </div>
+            <button
+              type="button"
+              aria-expanded={terminalOpen}
+              onClick={() => setTerminalOpen((open) => !open)}
+              className="focus-ring font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
+            >
+              {terminalOpen ? "Close" : "Open"}
+            </button>
+          </div>
+
+          <AnimatePresence initial={false}>
+            {terminalOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="overflow-hidden"
+              >
+                <div className="p-4 sm:p-5">
+                  <div
+                    aria-live="polite"
+                    className="flex max-h-64 min-h-44 flex-col gap-4 overflow-y-auto border border-line bg-background p-4"
+                  >
+                    {history.map((entry, index) => (
+                      <div key={`${entry.command}-${index}`} className="font-mono text-xs leading-6">
+                        <p className="text-accent">
+                          <span className="text-muted">$ </span>
+                          {entry.command}
+                        </p>
+                        <p className="mt-1 whitespace-pre-line text-ink/75">{entry.response}</p>
+                      </div>
+                    ))}
+                    <span className="h-4 w-2 animate-pulse bg-accent" aria-hidden="true" />
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {PRESETS.map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => runCommand(preset)}
+                        className="focus-ring border border-line px-2.5 py-1.5 font-mono text-[0.57rem] text-muted transition-colors hover:border-accent/60 hover:text-ink"
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
+
+                  <form onSubmit={submitCommand} className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+                    <label htmlFor="terminal-command" className="font-mono text-sm text-accent">$</label>
+                    <input
+                      id="terminal-command"
+                      value={input}
+                      onChange={(event) => setInput(event.target.value)}
+                      autoComplete="off"
+                      placeholder="Type a command…"
+                      className="min-w-0 flex-1 bg-transparent font-mono text-xs text-ink outline-none placeholder:text-muted/60"
+                    />
+                    <button
+                      type="submit"
+                      aria-label="Run command"
+                      className="focus-ring inline-flex h-9 w-9 items-center justify-center bg-ink text-background transition-colors hover:bg-accent hover:text-white"
+                    >
+                      <Send aria-hidden="true" className="h-4 w-4" />
+                    </button>
+                  </form>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </section>

@@ -1,114 +1,84 @@
 "use client";
 
-import { useState, useEffect, useRef, type MouseEvent as ReactMouseEvent } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { Terminal, Cpu, Layers, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
-/* ──────────────── Types ──────────────── */
-type SectionLink = {
-  label: string;
-  href: string;
-  icon: React.ElementType;
-};
-
-/* ──────────────── Constants ──────────────── */
-const LINKS: SectionLink[] = [
-  { label: "Architecture", href: "#architecture", icon: Layers },
-  { label: "Selected Work", href: "#work", icon: Terminal },
-  { label: "Stack", href: "#stack", icon: Cpu },
-  { label: "Terminal", href: "#terminal", icon: Terminal },
-];
-
-/* ──────────────── Magnetic Hook ──────────────── */
-function useMagnetic(targetRef: React.RefObject<HTMLButtonElement | null>) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const spring = useSpring(x, { stiffness: 120, damping: 18, mass: 0.3 });
-  const springY = useSpring(y, { stiffness: 120, damping: 18, mass: 0.3 });
-
-  const handleMouse = (e: ReactMouseEvent<HTMLButtonElement>) => {
-    if (!targetRef.current) return;
-    const rect = targetRef.current.getBoundingClientRect();
-    const dx = e.clientX - rect.left - rect.width / 2;
-    const dy = e.clientY - rect.top - rect.height / 2;
-    x.set(dx);
-    y.set(dy);
-  };
-
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return { spring, springY, handleMouse, reset };
+interface NavbarProps {
+  liteView: boolean;
+  onToggleLiteView: () => void;
 }
 
-/* ──────────────── Navbar Component ──────────────── */
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const targetRef = useRef<HTMLButtonElement>(null);
-  const { spring, springY, handleMouse, reset } = useMagnetic(targetRef);
+const LINKS = [
+  { index: "01", label: "Projects", href: "#work" },
+  { index: "02", label: "Capabilities", href: "#capabilities" },
+  { index: "03", label: "About", href: "#about" },
+  { index: "04", label: "Contact", href: "#contact" },
+];
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const links = LINKS.map((link) => {
-    const Icon = link.icon;
-    return (
-      <a
-        key={link.label}
-        href={link.href}
-        className="group flex items-center gap-2 px-5 py-2.5 text-xs font-medium tracking-wide text-slate/70
-hover:text-cyan transition-colors duration-300"
-      >
-        <Icon className="w-3.5 h-3.5 text-cyan/60 group-hover:text-cyan transition-colors" />
-        {link.label}
-      </a>
-    );
-  });
-
+export default function Navbar({ liteView, onToggleLiteView }: NavbarProps) {
   return (
-    <motion.nav
-      initial={{ y: -20, opacity: 0 }}
+    <motion.header
+      initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 glass-lg px-6 py-2.5 flex items-center gap-1 ${
-        scrolled ? "glass" : ""
-      }`}
+      transition={{ duration: 0.55, ease: [0.2, 0.75, 0.25, 1] }}
+      className="sticky top-0 z-50 border-b border-line bg-background/90 backdrop-blur-xl"
     >
-      {/* Status indicator — live dot */}
-      <div className="flex items-center gap-2 px-4 py-1.5 border-r border-white/8">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan opacity-40" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan" />
-        </span>
-        <span className="text-[10px] font-mono text-cyan/80 tracking-wider uppercase">
-          ● AVAILABLE FOR AI & FULL STACK ROLES
-        </span>
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 sm:px-8 lg:px-12">
+        <a href="#top" className="focus-ring min-w-fit">
+          <span className="block font-display text-[0.7rem] font-semibold tracking-[0.16em] text-ink">
+            FULL STACK AI ENGINEER
+          </span>
+          <span className="mt-1 block font-mono text-[0.58rem] tracking-[0.1em] text-muted">
+            INDEPENDENT ENGINEERING STUDIO
+          </span>
+        </a>
+
+        <div className="flex items-center gap-2 sm:gap-5">
+          <div className="hidden items-center gap-2 text-[0.58rem] uppercase tracking-[0.12em] text-muted md:flex">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/35" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            </span>
+            <span>Available · Local</span>
+          </div>
+          <button
+            type="button"
+            aria-pressed={liteView}
+            onClick={onToggleLiteView}
+            className="focus-ring inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted transition-colors hover:border-line-strong hover:text-ink"
+          >
+            Lite view
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                liteView ? "bg-accent" : "bg-muted"
+              }`}
+            />
+          </button>
+        </div>
+
+        <nav
+          aria-label="Main navigation"
+          className="order-3 flex w-full items-center gap-5 overflow-x-auto border-t border-line pt-3 sm:order-none sm:w-auto sm:gap-6 sm:border-0 sm:pt-0"
+        >
+          {LINKS.map(({ index, label, href }) => (
+            <a
+              key={href}
+              href={href}
+              className="focus-ring group flex shrink-0 items-center gap-1.5 font-mono text-[0.59rem] uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
+            >
+              <span className="text-accent/80">{index}.</span>
+              <span>{label}</span>
+              {href === "#contact" && (
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100"
+                />
+              )}
+            </a>
+          ))}
+        </nav>
       </div>
-
-      {/* Section links */}
-      <div className="flex-1 flex items-center gap-1">{links}</div>
-
-      {/* CTA — magnetic */}
-      <motion.button
-        ref={targetRef}
-        onMouseMove={handleMouse}
-        onMouseLeave={reset}
-        style={{ x: spring, y: springY }}
-        className="relative overflow-hidden px-5 py-2.5 bg-gradient-to-r from-cyan to-cyan-dim text-[10px]
-font-mono font-semibold tracking-widest uppercase text-obsidian rounded-lg transition-transform duration-200
-hover:shadow-cyan-glow"
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.97 }}
-      >
-        <span className="relative z-10 flex items-center gap-1.5">
-          Initiate Contact <ArrowUpRight className="w-3 h-3" />
-        </span>
-      </motion.button>
-    </motion.nav>
+    </motion.header>
   );
 }
