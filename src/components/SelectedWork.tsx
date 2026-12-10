@@ -164,7 +164,7 @@ function ProjectFolder({
           aria-label={`Open ${project.name} case study`}
         >
           <span className="flex items-center justify-between border-b border-line pb-4">
-            <span className="font-mono text-[0.58rem] tracking-[0.13em] text-accent">
+            <span className="font-mono text-[0.65rem] tracking-[0.1em] text-accent">
               {project.category}
             </span>
             <Icon aria-hidden="true" className="h-4 w-4 text-muted" />
@@ -184,17 +184,17 @@ function ProjectFolder({
                 <span className="block font-display text-lg font-medium text-ink">
                   {metric.value}
                 </span>
-                <span className="mt-1 block font-mono text-[0.48rem] uppercase leading-4 tracking-[0.06em] text-muted">
+                <span className="mt-1 block font-mono text-[0.65rem] uppercase leading-4 tracking-[0.04em] text-muted">
                   {metric.label}
                 </span>
               </span>
             ))}
           </span>
           <span className="mt-4 flex items-center justify-between gap-3">
-            <span className="font-mono text-[0.55rem] uppercase tracking-[0.1em] text-muted">
+            <span className="font-mono text-[0.65rem] uppercase tracking-[0.07em] text-muted">
               {project.stack.slice(0, 3).join(" / ")}
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[0.55rem] uppercase tracking-[0.08em] text-ink">
+            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[0.65rem] uppercase tracking-[0.06em] text-ink">
               Open dossier <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
             </span>
           </span>
@@ -227,11 +227,11 @@ export default function SelectedWork() {
 
   return (
     <section id="work" className="studio-board studio-board-work scroll-mt-24 border-y border-line bg-surface/40">
-      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="mb-12 flex flex-col gap-6 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="studio-board-index eyebrow text-accent">01 / Selected work</p>
-            <h2 className="mt-5 max-w-3xl font-display text-4xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-7xl">
+            <h2 className="mt-5 max-w-3xl font-display text-3xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-5xl lg:text-7xl">
               Systems made
               <br className="hidden sm:block" /> for what&apos;s next.
             </h2>
@@ -242,7 +242,7 @@ export default function SelectedWork() {
           </p>
         </div>
 
-        <div className="grid gap-8 border-t border-line pt-10 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+        <div className="grid grid-cols-1 gap-8 border-t border-line pt-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {PROJECTS.map((project) => (
             <ProjectFolder
               key={project.number}
@@ -267,7 +267,7 @@ export default function SelectedWork() {
               aria-modal="true"
               aria-labelledby={`case-title-${opened.number}`}
               tabIndex={-1}
-              className="case-drawer relative my-auto w-full max-w-3xl border border-line-strong p-5 sm:p-9"
+              className="case-drawer relative my-auto w-full max-w-3xl border border-line-strong p-4 sm:p-8"
               initial={{ opacity: 0, y: 32, rotateX: 5, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
               exit={{ opacity: 0, y: 18, rotateX: -3, scale: 0.98 }}
@@ -284,7 +284,7 @@ export default function SelectedWork() {
                     </p>
                     <h2
                       id={`case-title-${opened.number}`}
-                      className="mt-4 font-display text-3xl font-medium leading-tight tracking-[-0.05em] text-ink sm:text-5xl"
+                      className="mt-4 break-words font-display text-2xl font-medium leading-tight tracking-[-0.05em] text-ink sm:text-4xl"
                     >
                       {opened.name}
                     </h2>
@@ -313,7 +313,7 @@ export default function SelectedWork() {
                       <p className="font-display text-2xl font-medium text-ink">
                         {metric.value}
                       </p>
-                      <p className="mt-2 font-mono text-[0.56rem] uppercase tracking-[0.08em] text-muted">
+                      <p className="mt-2 font-mono text-[0.65rem] uppercase tracking-[0.06em] text-muted">
                         {metric.label}
                       </p>
                     </div>
@@ -326,7 +326,7 @@ export default function SelectedWork() {
                     <ol className="mt-4 space-y-3">
                       {opened.architecture.map((step, index) => (
                         <li key={step} className="flex gap-3 text-sm leading-6 text-muted">
-                          <span className="font-mono text-[0.62rem] text-accent">
+                          <span className="font-mono text-[0.65rem] text-accent">
                             0{index + 1}
                           </span>
                           <span>{step}</span>
@@ -350,7 +350,7 @@ export default function SelectedWork() {
                   <a
                     href="#contact"
                     onClick={() => setOpened(null)}
-                    className="focus-ring inline-flex items-center gap-2 bg-ink px-4 py-3 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-background transition-colors hover:bg-accent hover:text-white"
+                    className="focus-ring inline-flex items-center gap-2 bg-ink px-4 py-3 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-background transition-colors hover:bg-accent hover:text-background"
                   >
                     Live architecture <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </a>
@@ -358,7 +358,7 @@ export default function SelectedWork() {
                     href={`https://github.com/search?q=${encodeURIComponent(opened.name)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="focus-ring inline-flex items-center gap-2 border border-line px-4 py-3 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted transition-colors hover:border-line-strong hover:text-ink"
+                    className="focus-ring inline-flex items-center gap-2 border border-line px-4 py-3 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted transition-colors hover:border-line-strong hover:text-ink"
                   >
                     Source code <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </a>

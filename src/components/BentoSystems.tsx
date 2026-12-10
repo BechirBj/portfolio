@@ -58,12 +58,12 @@ export default function BentoSystems() {
   return (
     <section
       id="capabilities"
-      className="studio-board studio-board-capabilities scroll-mt-24 mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="studio-board studio-board-capabilities scroll-mt-24 mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
         <div>
           <p className="studio-board-index eyebrow text-accent">02 / Capabilities</p>
-          <h2 className="mt-5 max-w-sm font-display text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-6xl">
+          <h2 className="mt-5 max-w-sm font-display text-3xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
             Built across the whole stack.
           </h2>
           <p className="mt-6 max-w-sm text-sm leading-6 text-muted">
@@ -72,7 +72,7 @@ export default function BentoSystems() {
           </p>
           <a
             href="#work"
-            className="focus-ring mt-8 inline-flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-ink transition-colors hover:text-accent"
+            className="focus-ring mt-8 inline-flex min-h-11 items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink transition-colors hover:text-accent"
           >
             View the work <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </a>
@@ -101,7 +101,7 @@ export default function BentoSystems() {
                       transformStyle: "preserve-3d",
                     }}
                     animate={{
-                      x: isActive ? 0 : relative * 13,
+                      x: isActive ? 0 : relative * 5,
                       y: isActive ? 0 : 80 + Math.abs(relative) * 13,
                       z: isActive ? 38 : 0,
                       rotateX: isActive ? 0 : -5,
@@ -111,7 +111,7 @@ export default function BentoSystems() {
                     transition={{ type: "spring", stiffness: 190, damping: 22 }}
                   >
                     <span className="flex items-start gap-4">
-                      <span className="font-mono text-[0.62rem] text-accent">{number}</span>
+                      <span className="font-mono text-[0.65rem] text-accent">{number}</span>
                       <span className="font-display text-lg font-medium leading-tight tracking-[-0.025em] text-ink">
                         {title}
                       </span>
@@ -130,7 +130,7 @@ export default function BentoSystems() {
                   aria-label={`Select ${capability.title}`}
                   aria-pressed={active === capability.number}
                   onClick={() => setActive(capability.number)}
-                  className={`focus-ring border px-2 py-2 font-mono text-[0.58rem] transition-colors ${
+                  className={`focus-ring min-h-10 border px-2 py-2 font-mono text-[0.65rem] transition-colors ${
                     active === capability.number
                       ? "border-accent bg-accent/10 text-accent"
                       : "border-line text-muted hover:border-line-strong hover:text-ink"
@@ -164,7 +164,7 @@ export default function BentoSystems() {
                   <SelectedIcon aria-hidden="true" className="h-5 w-5 text-accent" />
                 </div>
                 <p className="mt-5 text-sm leading-6 text-muted">{selected.detail}</p>
-                <p className="mt-5 font-mono text-[0.57rem] tracking-[0.12em] text-accent">
+                <p className="mt-5 font-mono text-[0.65rem] tracking-[0.08em] text-accent">
                   {selected.stack}
                 </p>
               </motion.article>
@@ -173,7 +173,7 @@ export default function BentoSystems() {
             <div>
               <div className="mb-3 flex items-center justify-between gap-3">
                 <p className="eyebrow">Tooling / keycap matrix</p>
-                <span className="font-mono text-[0.52rem] text-muted">PRESS TO TEST</span>
+                <span className="font-mono text-[0.65rem] text-muted">PRESS TO TEST</span>
               </div>
               <div className="keycap-matrix">
                 {TECH_KEYCAPS.map((technology) => (

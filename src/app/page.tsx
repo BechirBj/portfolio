@@ -79,7 +79,7 @@ function AgencyStamp() {
           d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
         />
       </defs>
-      <circle cx="60" cy="60" r="57" fill="#151517" stroke="rgba(255,255,255,.18)" />
+      <circle cx="60" cy="60" r="57" fill="#141418" stroke="rgba(255,255,255,.18)" />
       <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,.16)" />
       <text className="agency-stamp-type">
         <textPath href="#agency-stamp-circle" startOffset="0%">
@@ -124,7 +124,7 @@ export default function Home() {
 
       <section
         ref={heroRef}
-        className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1440px] items-center px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:px-12 lg:pb-20 lg:pt-20"
+        className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1440px] items-center px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-20 lg:pt-20"
       >
         <div className="grid items-center gap-10 lg:grid-cols-[0.86fr_1.14fr] lg:gap-12">
           <div className="relative z-10">
@@ -137,7 +137,7 @@ export default function Home() {
               <span className="h-px w-8 bg-accent" />
               Applied AI · Product engineering · Spatial interfaces
             </motion.p>
-            <h1 className="font-display max-w-3xl text-[clamp(3.2rem,7.3vw,7.8rem)] font-medium leading-[0.91] tracking-[-0.075em] text-ink">
+            <h1 className="font-display max-w-3xl text-[clamp(2.8rem,6.2vw,6.5rem)] font-medium leading-[0.91] tracking-[-0.075em] text-ink">
               {["Making", "intelligence", "tangible."].map((line, index) => (
                 <span key={line} className="block overflow-hidden">
                   <motion.span
@@ -168,7 +168,7 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <MagneticLink
                   href="#work"
-                  className="focus-ring inline-flex items-center gap-3 bg-ink px-5 py-3 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent hover:text-white"
+                  className="focus-ring inline-flex items-center gap-3 bg-ink px-5 py-3 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent hover:text-background"
                 >
                   Explore selected work
                   <ArrowDownRight aria-hidden="true" className="h-4 w-4" />
@@ -208,7 +208,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1440px] grid-cols-2 border-y border-line px-5 py-6 sm:grid-cols-4 sm:px-8 lg:px-12">
+      <section className="mx-auto grid max-w-[1440px] grid-cols-2 border-y border-line px-4 py-6 sm:grid-cols-4 sm:px-6 lg:px-8">
         {[
           ["01", "Applied AI"],
           ["02", "Full-stack products"],
@@ -216,7 +216,7 @@ export default function Home() {
           ["04", "Cloud & GPU systems"],
         ].map(([number, label]) => (
           <div key={number} className="flex items-center gap-3 py-2 sm:border-r sm:border-line sm:px-5 first:sm:pl-0 last:sm:border-0">
-            <span className="font-mono text-[0.62rem] text-accent">{number}</span>
+            <span className="font-mono text-[0.65rem] text-accent">{number}</span>
             <span className="text-xs text-muted sm:text-sm">{label}</span>
           </div>
         ))}
@@ -226,10 +226,10 @@ export default function Home() {
       <SelectedWork />
 
       <section id="about" className="studio-board studio-board-about scroll-mt-24 border-y border-line bg-surface/55">
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24 lg:px-12 lg:py-28">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24 lg:px-8 lg:py-28">
           <div>
             <p className="studio-board-index eyebrow text-accent">03 / About & experience</p>
-            <h2 className="mt-5 max-w-sm font-display text-4xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-6xl">
+            <h2 className="mt-5 max-w-sm font-display text-3xl font-medium leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
               Engineering with a point of view.
             </h2>
           </div>
@@ -256,13 +256,13 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="studio-stamp-rail mx-auto flex max-w-[1440px] justify-end px-5 sm:px-8 lg:px-12">
+      <div className="studio-stamp-rail mx-auto flex max-w-[1440px] justify-end px-4 sm:px-6 lg:px-8">
         <AgencyStamp />
       </div>
 
       <CommandTerminal />
 
-      <footer className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-8 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+      <footer className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-8 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <span>Independent engineering studio</span>
         <span>Built with care · Next.js · Three.js</span>
         <a href="#top" className="focus-ring text-ink transition-colors hover:text-accent">

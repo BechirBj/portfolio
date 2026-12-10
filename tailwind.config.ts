@@ -10,14 +10,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#0E0E10",
-        surface: "#151517",
-        "surface-raised": "#1B1B1D",
-        ink: "#F5F4F0",
-        muted: "#9A9890",
-        accent: "#E85D04",
-        line: "rgba(255, 255, 255, 0.1)",
-        "line-strong": "rgba(255, 255, 255, 0.18)",
+        background: "#0B0B0D",
+        surface: "#141418",
+        "surface-raised": "#1B1B20",
+        ink: "#F4F3EF",
+        muted: "#A1A1AA",
+        accent: "#FF5500",
+        line: "rgba(255, 255, 255, 0.15)",
+        "line-strong": "rgba(255, 255, 255, 0.24)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "Arial", "sans-serif"],

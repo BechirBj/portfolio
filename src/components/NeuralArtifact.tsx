@@ -118,7 +118,7 @@ function FocusableObject({
       <mesh position={boundsPosition} raycast={() => null}>
         <boxGeometry args={bounds} />
         <meshBasicMaterial
-          color="#e85d04"
+          color="#ff5500"
           wireframe
           transparent
           opacity={hovered || active ? 0.2 : 0}
@@ -189,7 +189,7 @@ function Hotspot({
   );
 }
 
-function Fan({ position, accent = "#e85d04" }: { position: Point3; accent?: string }) {
+function Fan({ position, accent = "#ff5500" }: { position: Point3; accent?: string }) {
   const fanRef = useRef<THREE.Group>(null);
 
   useFrame((_, delta) => {
@@ -243,7 +243,7 @@ function LiveMonitorSignal() {
         <SignalBar
           key={index}
           index={index}
-          color={index % 4 === 0 ? "#e85d04" : "#b9b6ae"}
+          color={index % 4 === 0 ? "#ff5500" : "#b9b6ae"}
         />
       ))}
     </group>
@@ -326,8 +326,8 @@ function TelemetryLed({ position, phase }: { position: Point3; phase: number }) 
       <sphereGeometry args={[0.025, 8, 8]} />
       <meshStandardMaterial
         ref={materialRef}
-        color="#a74b18"
-        emissive="#e85d04"
+        color="#ff5500"
+        emissive="#ff5500"
         emissiveIntensity={0.25}
         toneMapped={false}
       />
@@ -361,7 +361,7 @@ function MonitorPanel({
           <mesh key={row} position={[left + lineWidth / 2, y, 0.097]}>
             <boxGeometry args={[lineWidth, 0.018, 0.008]} />
             <meshBasicMaterial
-              color={row % 3 === 0 ? "#e85d04" : row % 2 === 0 ? "#d9d4c9" : "#7d8587"}
+              color={row % 3 === 0 ? "#ff5500" : row % 2 === 0 ? "#d9d4c9" : "#7d8587"}
               transparent
               opacity={row % 3 === 0 ? 0.92 : 0.55}
             />
@@ -370,7 +370,7 @@ function MonitorPanel({
       })}
       <mesh position={[-width * 0.36, -0.57, 0.1]}>
         <boxGeometry args={[width * 0.19, 0.026, 0.008]} />
-        <meshBasicMaterial color="#e85d04" transparent opacity={0.75} />
+        <meshBasicMaterial color="#ff5500" transparent opacity={0.75} />
       </mesh>
       {center && <LiveMonitorSignal />}
     </group>
@@ -395,7 +395,7 @@ function Keyboard() {
         <mesh key={index} position={[key.x, 0.022, key.z]} castShadow>
           <boxGeometry args={[0.115, 0.045, 0.105]} />
           <meshStandardMaterial
-            color={key.accent ? "#a94310" : "#b4b1a9"}
+            color={key.accent ? "#ff5500" : "#b4b1a9"}
             roughness={0.55}
           />
         </mesh>
@@ -463,9 +463,11 @@ function DeskLamp() {
 function WorkspaceScene({
   focused,
   onFocus,
+  touchMode,
 }: {
   focused: FocusTarget | null;
   onFocus: (target: FocusTarget) => void;
+  touchMode: boolean;
 }) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const deskRef = useRef<THREE.Group>(null);
@@ -497,13 +499,15 @@ function WorkspaceScene({
     if (controlsRef.current) {
       controlsRef.current.target.lerp(desiredTarget, ease);
       controlsRef.current.update();
+    } else {
+      camera.lookAt(desiredTarget);
     }
   });
 
   return (
     <>
-      <color attach="background" args={["#111113"]} />
-      <fog attach="fog" args={["#111113", 12, 24]} />
+      <color attach="background" args={["#0b0b0d"]} />
+      <fog attach="fog" args={["#0b0b0d", 12, 24]} />
       <ambientLight color="#f4e8d8" intensity={1.15} />
       <directionalLight
         position={[4, 8, 6]}
@@ -556,7 +560,7 @@ function WorkspaceScene({
           <Fan position={[-0.25, 0.3, 0.64]} />
           <Fan position={[0.25, 0.3, 0.64]} accent="#aaa59c" />
           <Fan position={[0, -0.28, 0.64]} />
-          <Box position={[0, -0.57, 0.65]} size={[0.5, 0.035, 0.025]} color="#e85d04" roughness={0.3} />
+          <Box position={[0, -0.57, 0.65]} size={[0.5, 0.035, 0.025]} color="#ff5500" roughness={0.3} />
           <TelemetryLed position={[0.43, 0.58, 0.62]} phase={0.6} />
         </group>
       </FocusableObject>
@@ -600,7 +604,7 @@ function WorkspaceScene({
       >
         <group position={[-0.95, 0.44, 1.4]} rotation={[0, 0.12, 0]}>
           <Box position={[0, 0, 0]} size={[0.92, 0.07, 1.18]} color="#e7e0d4" roughness={0.82} />
-          <Box position={[0, 0.042, 0]} size={[0.035, 0.012, 1.05]} color="#e85d04" roughness={0.9} />
+          <Box position={[0, 0.042, 0]} size={[0.035, 0.012, 1.05]} color="#ff5500" roughness={0.9} />
           <Box position={[-0.12, 0.045, -0.2]} size={[0.52, 0.008, 0.025]} color="#77736d" roughness={0.9} />
           <Box position={[-0.12, 0.045, -0.08]} size={[0.62, 0.008, 0.025]} color="#aaa49b" roughness={0.9} />
           <Box position={[-0.12, 0.045, 0.04]} size={[0.48, 0.008, 0.025]} color="#aaa49b" roughness={0.9} />
@@ -616,7 +620,7 @@ function WorkspaceScene({
         <group position={[3.08, 0.5, 1.18]} rotation={[0, -0.18, 0]}>
           <Box position={[0, 0, 0]} size={[0.46, 0.1, 0.78]} color="#252629" roughness={0.3} metalness={0.45} />
           <Box position={[0, 0.055, 0]} size={[0.38, 0.012, 0.62]} color="#777f80" roughness={0.24} metalness={0.2} />
-          <Box position={[0, 0.065, -0.17]} size={[0.22, 0.005, 0.12]} color="#e85d04" roughness={0.3} />
+          <Box position={[0, 0.065, -0.17]} size={[0.22, 0.005, 0.12]} color="#ff5500" roughness={0.3} />
         </group>
       </FocusableObject>
 
@@ -626,21 +630,23 @@ function WorkspaceScene({
       <Hotspot position={[3.08, 1.02, 1.18]} number="04" label="Contact" target="contact" onFocus={onFocus} />
       </group>
 
-      <OrbitControls
-        ref={controlsRef}
-        makeDefault
-        target={overviewTarget}
-        enableDamping
-        dampingFactor={0.08}
-        minDistance={focused ? 0 : 7}
-        maxDistance={focused ? 8 : 13}
-        enableRotate={!focused}
-        enableZoom={!focused}
-        minPolarAngle={Math.PI * 0.22}
-        maxPolarAngle={Math.PI * 0.47}
-        maxAzimuthAngle={Math.PI * 0.36}
-        minAzimuthAngle={-Math.PI * 0.36}
-      />
+      {!touchMode && (
+        <OrbitControls
+          ref={controlsRef}
+          makeDefault
+          target={overviewTarget}
+          enableDamping
+          dampingFactor={0.08}
+          minDistance={focused ? 0 : 7}
+          maxDistance={focused ? 8 : 13}
+          enableRotate={!focused}
+          enableZoom={false}
+          minPolarAngle={Math.PI * 0.22}
+          maxPolarAngle={Math.PI * 0.47}
+          maxAzimuthAngle={Math.PI * 0.36}
+          minAzimuthAngle={-Math.PI * 0.36}
+        />
+      )}
     </>
   );
 }
@@ -675,10 +681,19 @@ export default function NeuralArtifact({
   onToggleLiteView,
 }: NeuralArtifactProps) {
   const [focused, setFocused] = useState<FocusTarget | null>(null);
+  const [touchMode, setTouchMode] = useState(false);
   const selected = focused ? focusDetails[focused] : null;
 
+  useEffect(() => {
+    const coarsePointer = window.matchMedia("(pointer: coarse)");
+    const updateTouchMode = () => setTouchMode(coarsePointer.matches);
+    updateTouchMode();
+    coarsePointer.addEventListener("change", updateTouchMode);
+    return () => coarsePointer.removeEventListener("change", updateTouchMode);
+  }, []);
+
   return (
-    <div className="lab-viewport h-[min(74vh,760px)] min-h-[440px] w-full">
+    <div className="lab-viewport h-[55vh] min-h-[360px] w-full sm:h-[65vh] sm:min-h-[420px] lg:h-[80vh] lg:min-h-[560px] lg:max-h-[760px]">
       {!liteView && (
         <Canvas
           shadows
@@ -691,7 +706,7 @@ export default function NeuralArtifact({
             toneMappingExposure: 1.08,
           }}
         >
-          <WorkspaceScene focused={focused} onFocus={setFocused} />
+          <WorkspaceScene focused={focused} onFocus={setFocused} touchMode={touchMode} />
         </Canvas>
       )}
       {liteView && <ClassicView />}
@@ -715,7 +730,7 @@ export default function NeuralArtifact({
             <div className="mt-5 flex flex-wrap gap-2">
               <button
                 type="button"
-                className="focus-ring bg-ink px-3 py-2 font-mono text-[0.58rem] uppercase tracking-[0.08em] text-background transition-colors hover:bg-accent hover:text-white"
+                className="focus-ring min-h-11 bg-ink px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.06em] text-background transition-colors hover:bg-accent hover:text-background"
                 onClick={() => {
                   scrollTo(selected.section);
                   setFocused(null);
@@ -725,7 +740,7 @@ export default function NeuralArtifact({
               </button>
               <button
                 type="button"
-                className="focus-ring border border-line px-3 py-2 font-mono text-[0.58rem] uppercase tracking-[0.08em] text-muted transition-colors hover:border-line-strong hover:text-ink"
+                className="focus-ring min-h-11 border border-line px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.06em] text-muted transition-colors hover:border-line-strong hover:text-ink"
                 onClick={() => setFocused(null)}
               >
                 ← Back to Desk Overview
@@ -736,15 +751,15 @@ export default function NeuralArtifact({
       </AnimatePresence>
 
       <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-3 p-4 sm:flex-row sm:justify-between sm:px-5">
-        <p className="hidden font-mono text-[0.58rem] tracking-[0.08em] text-ink/60 sm:block">
-          DRAG TO ORBIT <span className="px-1 text-accent">·</span> CLICK OBJECTS TO EXPLORE
+        <p className="text-center font-mono text-[0.65rem] tracking-[0.04em] text-muted sm:text-left">
+          {touchMode ? "TAP A NUMBERED PIN TO EXPLORE" : "DRAG TO ORBIT · CLICK OBJECTS TO EXPLORE"}
         </p>
         <div className="lab-hud flex items-center gap-1 p-1">
           <button
             type="button"
             aria-pressed={!liteView}
             onClick={() => liteView && onToggleLiteView()}
-            className={`focus-ring px-3 py-2 font-mono text-[0.58rem] uppercase tracking-[0.08em] transition-colors ${
+            className={`focus-ring min-h-11 px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.05em] transition-colors ${
               !liteView ? "bg-ink text-background" : "text-muted hover:text-ink"
             }`}
           >
@@ -754,7 +769,7 @@ export default function NeuralArtifact({
             type="button"
             aria-pressed={liteView}
             onClick={() => !liteView && onToggleLiteView()}
-            className={`focus-ring px-3 py-2 font-mono text-[0.58rem] uppercase tracking-[0.08em] transition-colors ${
+            className={`focus-ring min-h-11 px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.05em] transition-colors ${
               liteView ? "bg-ink text-background" : "text-muted hover:text-ink"
             }`}
           >

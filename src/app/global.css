@@ -2,14 +2,14 @@
 
 :root {
   color-scheme: dark;
-  --background: #0e0e10;
-  --surface: #151517;
-  --surface-raised: #1b1b1d;
-  --ink: #f5f4f0;
-  --muted: #9a9890;
-  --accent: #e85d04;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.18);
+  --background: #0b0b0d;
+  --surface: #141418;
+  --surface-raised: #1b1b20;
+  --ink: #f4f3ef;
+  --muted: #a1a1aa;
+  --accent: #ff5500;
+  --line: rgba(255, 255, 255, 0.15);
+  --line-strong: rgba(255, 255, 255, 0.24);
   --font-body: var(--font-inter), Inter, Arial, sans-serif;
   --font-display: var(--font-space), "Space Grotesk", sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
@@ -37,6 +37,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  overflow-x: hidden;
   background: var(--background);
 }
 
@@ -45,7 +46,7 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse at 76% 18%, rgba(232, 93, 4, 0.055), transparent 34rem),
+    radial-gradient(ellipse at 76% 18%, rgba(255, 85, 0, 0.055), transparent 34rem),
     var(--background);
   color: var(--ink);
   font-family: var(--font-body);
@@ -70,7 +71,7 @@ a {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--background);
 }
 
 ::-webkit-scrollbar {
@@ -84,7 +85,7 @@ a {
 ::-webkit-scrollbar-thumb {
   border: 2px solid var(--background);
   border-radius: 999px;
-  background: #55514c;
+  background: #52525b;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -145,7 +146,7 @@ a {
   width: fit-content;
   padding: 0.35rem 0.55rem;
   border: 1px solid var(--line);
-  background: rgba(14, 14, 16, 0.86);
+  background: rgba(11, 11, 13, 0.92);
   backdrop-filter: blur(14px);
 }
 
@@ -153,11 +154,10 @@ a {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 28rem;
   border: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 50% 62%, rgba(232, 93, 4, 0.09), transparent 34%),
-    linear-gradient(145deg, #1a1a1b, #101012 64%, #171514);
+    radial-gradient(ellipse at 50% 62%, rgba(255, 85, 0, 0.09), transparent 34%),
+    linear-gradient(145deg, #19191d, #0b0b0d 64%, #17171b);
 }
 
 .lab-viewport::before {
@@ -178,11 +178,11 @@ a {
   align-items: center;
   gap: 0.55rem;
   padding: 0.45rem 0.65rem;
-  border: 1px solid rgba(245, 244, 240, 0.2);
-  background: rgba(14, 14, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 11, 13, 0.92);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: 0.68rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -195,7 +195,7 @@ a {
 .lab-pin:focus-visible {
   transform: translateY(-2px);
   border-color: var(--accent);
-  color: #ff8a43;
+  color: var(--accent);
 }
 
 .lab-pin-number {
@@ -204,13 +204,13 @@ a {
 
 .lab-hud {
   border: 1px solid var(--line);
-  background: rgba(14, 14, 16, 0.9);
+  background: rgba(11, 11, 13, 0.94);
   backdrop-filter: blur(16px);
 }
 
 .lab-info-card {
-  border: 1px solid rgba(245, 244, 240, 0.18);
-  background: rgba(18, 18, 19, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 20, 24, 0.96);
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(20px);
 }
@@ -236,11 +236,11 @@ a {
   min-height: 20.7rem;
   padding: 1.25rem;
   overflow: hidden;
-  border: 1px solid rgba(245, 244, 240, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background:
-    radial-gradient(ellipse at 82% 10%, rgba(245, 244, 240, 0.08), transparent 42%),
+    radial-gradient(ellipse at 82% 10%, rgba(255, 255, 255, 0.08), transparent 42%),
     repeating-linear-gradient(117deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 5px),
-    linear-gradient(145deg, #202022, #171719 64%, #1d1b19);
+    linear-gradient(145deg, #19191d, #141418 64%, #17171b);
   box-shadow:
     0 16px 38px rgba(0, 0, 0, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -253,10 +253,10 @@ a {
 
 .project-folder-face:hover,
 .project-folder-face:focus-visible {
-  border-color: rgba(232, 93, 4, 0.62);
+  border-color: rgba(255, 85, 0, 0.68);
   box-shadow:
     0 22px 48px rgba(0, 0, 0, 0.36),
-    0 0 0 1px rgba(232, 93, 4, 0.13),
+    0 0 0 1px rgba(255, 85, 0, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -267,18 +267,18 @@ a {
   left: 1rem;
   min-width: 7.5rem;
   padding: 0.45rem 0.7rem 0.55rem;
-  border: 1px solid rgba(245, 244, 240, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-bottom: 0;
-  background: linear-gradient(135deg, #302a25, #211f1e);
+  background: linear-gradient(135deg, #242428, #18181c);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.12em;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
   text-align: center;
 }
 
 .project-folder-orange .project-folder-tab {
-  background: linear-gradient(135deg, #59300f, #30241b);
+  background: linear-gradient(135deg, #3a2117, #211a18);
 }
 
 .folder-blueprint {
@@ -289,7 +289,7 @@ a {
   left: 1rem;
   height: 7.7rem;
   padding: 0.85rem;
-  border: 1px solid rgba(220, 220, 210, 0.3);
+  border: 1px solid rgba(40, 62, 62, 0.3);
   background:
     linear-gradient(rgba(66, 93, 93, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(66, 93, 93, 0.08) 1px, transparent 1px),
@@ -304,7 +304,7 @@ a {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.43rem;
+  font-size: 0.65rem;
   letter-spacing: 0.08em;
 }
 
@@ -326,7 +326,7 @@ a {
 .blueprint-flow i {
   width: 0.75rem;
   height: 1px;
-  background: #e85d04;
+  background: var(--accent);
 }
 
 .blueprint-lines {
@@ -342,7 +342,7 @@ a {
 }
 
 .case-drawer-backdrop {
-  background: rgba(5, 5, 6, 0.82);
+  background: rgba(5, 5, 7, 0.86);
   backdrop-filter: blur(12px);
 }
 
@@ -350,8 +350,8 @@ a {
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 90% 0%, rgba(232, 93, 4, 0.1), transparent 38%),
-    linear-gradient(145deg, #1d1d1f, #131315 72%);
+    radial-gradient(ellipse at 90% 0%, rgba(255, 85, 0, 0.1), transparent 38%),
+    linear-gradient(145deg, #18181c, #111115 72%);
   box-shadow: 0 32px 100px rgba(0, 0, 0, 0.58);
 }
 
@@ -359,8 +359,8 @@ a {
   position: absolute;
   z-index: -1;
   inset: 0.65rem -0.65rem -0.65rem 0.65rem;
-  border: 1px solid rgba(245, 244, 240, 0.12);
-  background: linear-gradient(145deg, #2b2926, #18181a);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(145deg, #202024, #141418);
   transform: translateZ(-30px);
 }
 
@@ -372,12 +372,12 @@ a {
 
 .physical-chip {
   padding: 0.45rem 0.6rem;
-  border: 1px solid rgba(245, 244, 240, 0.16);
-  background: linear-gradient(145deg, #242426, #171719);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(145deg, #1b1b20, #141418);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.55rem;
+  font-size: 0.65rem;
 }
 
 .capability-deck {
@@ -388,10 +388,10 @@ a {
 }
 
 .capability-card {
-  border: 1px solid rgba(245, 244, 240, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background:
     repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 5px),
-    linear-gradient(145deg, #252527, #171719 72%);
+    linear-gradient(145deg, #1b1b20, #141418 72%);
   box-shadow:
     0 16px 28px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -401,13 +401,13 @@ a {
 }
 
 .capability-card-active {
-  border-color: rgba(232, 93, 4, 0.55);
+  border-color: rgba(255, 85, 0, 0.62);
   background:
-    radial-gradient(ellipse at 90% 10%, rgba(232, 93, 4, 0.09), transparent 40%),
-    linear-gradient(145deg, #292729, #19191b 72%);
+    radial-gradient(ellipse at 90% 10%, rgba(255, 85, 0, 0.09), transparent 40%),
+    linear-gradient(145deg, #1e1e22, #141418 72%);
   box-shadow:
     0 24px 44px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(232, 93, 4, 0.12),
+    0 0 0 1px rgba(255, 85, 0, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -416,7 +416,7 @@ a {
   background:
     linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(145deg, #1b1b1d, #131315);
+    linear-gradient(145deg, #17171b, #111115);
   background-size: 26px 26px, 26px 26px, auto;
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
@@ -431,15 +431,15 @@ a {
 .physical-keycap {
   min-height: 2.45rem;
   padding: 0.65rem 0.75rem 0.8rem;
-  border: 1px solid rgba(245, 244, 240, 0.2);
-  background: linear-gradient(155deg, #303033, #1b1b1e 72%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(155deg, #242428, #141418 72%);
   box-shadow:
     0 4px 0 #09090a,
     0 7px 12px rgba(0, 0, 0, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.13);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.65rem;
   cursor: pointer;
   user-select: none;
 }
@@ -454,10 +454,10 @@ a {
   isolation: isolate;
   overflow: hidden;
   padding: 1.2rem;
-  border: 1px solid rgba(245, 244, 240, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   background:
-    radial-gradient(ellipse at 95% 0%, rgba(232, 93, 4, 0.14), transparent 44%),
-    linear-gradient(145deg, #222224, #141416 70%);
+    radial-gradient(ellipse at 95% 0%, rgba(255, 85, 0, 0.14), transparent 44%),
+    linear-gradient(145deg, #19191d, #111115 70%);
   box-shadow:
     0 18px 42px rgba(0, 0, 0, 0.34),
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
@@ -477,11 +477,11 @@ a {
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.5rem;
-  border: 1px solid rgba(232, 93, 4, 0.35);
-  background: rgba(232, 93, 4, 0.06);
+  border: 1px solid rgba(255, 85, 0, 0.42);
+  background: rgba(255, 85, 0, 0.08);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.52rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
 }
 
@@ -493,10 +493,10 @@ a {
   gap: 0.35rem;
   padding: 0.55rem 0.35rem;
   border: 1px solid var(--line);
-  background: rgba(14, 14, 16, 0.55);
+  background: rgba(11, 11, 13, 0.7);
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.52rem;
+  font-size: 0.65rem;
   transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
 }
 
@@ -507,8 +507,8 @@ a {
 }
 
 .pass-action:hover {
-  border-color: rgba(232, 93, 4, 0.5);
-  background: rgba(232, 93, 4, 0.08);
+  border-color: rgba(255, 85, 0, 0.58);
+  background: rgba(255, 85, 0, 0.1);
   color: var(--ink);
 }
 
@@ -545,7 +545,7 @@ a {
 
 .agency-stamp-small {
   fill: var(--muted);
-  font-size: 5px;
+  font-size: 6px;
   letter-spacing: 1.3px;
 }
 
@@ -553,13 +553,26 @@ a {
   background:
     linear-gradient(90deg, transparent 49.8%, rgba(245, 244, 240, 0.08) 50%, transparent 50.2%),
     linear-gradient(0deg, transparent 49.8%, rgba(245, 244, 240, 0.08) 50%, transparent 50.2%),
-    radial-gradient(ellipse at center, rgba(232, 93, 4, 0.11), transparent 52%);
+    radial-gradient(ellipse at center, rgba(255, 85, 0, 0.11), transparent 52%);
   background-size: 56px 56px, 56px 56px, auto;
 }
 
 .focus-ring:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+@media (max-width: 639px) {
+  .lab-pin {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0.4rem;
+  }
+
+  .lab-pin > span:not(.lab-pin-number) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

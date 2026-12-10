@@ -52,7 +52,7 @@ function EngineerPass({
   const foilRawY = useMotionValue(50);
   const foilX = useSpring(foilRawX, { stiffness: 90, damping: 20 });
   const foilY = useSpring(foilRawY, { stiffness: 90, damping: 20 });
-  const foil = useMotionTemplate`radial-gradient(circle at ${foilX}% ${foilY}%, rgba(232, 93, 4, 0.3), rgba(212, 175, 55, 0.11) 26%, transparent 62%)`;
+  const foil = useMotionTemplate`radial-gradient(circle at ${foilX}% ${foilY}%, rgba(255, 85, 0, 0.28), rgba(244, 243, 239, 0.09) 26%, transparent 62%)`;
 
   const trackPointer = (event: ReactPointerEvent<HTMLElement>) => {
     if (event.pointerType !== "mouse") return;
@@ -84,21 +84,21 @@ function EngineerPass({
         <div className="relative z-10">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="font-mono text-[0.56rem] uppercase tracking-[0.16em] text-accent">
+              <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-accent">
                 Studio access / 001
               </p>
-              <p className="mt-2 font-mono text-[0.52rem] uppercase tracking-[0.12em] text-muted">
+              <p className="mt-2 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
                 Independent practice
               </p>
             </div>
             <span className="pass-chip">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(232,93,4,.8)]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(255,85,0,.8)]" />
               Available
             </span>
           </div>
 
           <div className="mt-8 border-y border-line py-5">
-            <p className="font-mono text-[0.52rem] uppercase tracking-[0.14em] text-muted">
+            <p className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-muted">
               Identity / role
             </p>
             <h3 className="mt-2 font-display text-2xl font-medium leading-tight tracking-[-0.05em] text-ink">
@@ -111,11 +111,11 @@ function EngineerPass({
           <div className="mt-5 flex items-center justify-between gap-3">
             <a
               href={`mailto:${EMAIL}`}
-              className="focus-ring min-w-0 truncate font-mono text-[0.59rem] text-ink transition-colors hover:text-accent"
+              className="focus-ring min-w-0 break-all font-mono text-[0.65rem] text-ink transition-colors hover:text-accent"
             >
               {EMAIL}
             </a>
-            <span className="font-mono text-[0.5rem] uppercase tracking-[0.1em] text-muted">
+            <span className="font-mono text-[0.65rem] uppercase tracking-[0.06em] text-muted">
               Contact key
             </span>
           </div>
@@ -145,7 +145,7 @@ function EngineerPass({
               </button>
             ))}
           </div>
-          <p aria-live="polite" className="mt-3 min-h-4 font-mono text-[0.52rem] text-muted">
+          <p aria-live="polite" className="mt-3 min-h-4 break-words font-mono text-[0.65rem] text-muted">
             {copyStatus}
           </p>
         </div>
@@ -193,12 +193,12 @@ export default function CommandTerminal() {
   return (
     <section
       id="contact"
-      className="studio-board studio-board-contact scroll-mt-24 mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="studio-board studio-board-contact scroll-mt-24 mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-24">
         <div>
           <p className="studio-board-index eyebrow text-accent">04 / Contact</p>
-          <h2 className="mt-5 max-w-xl font-display text-4xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-7xl">
+          <h2 className="mt-5 max-w-xl font-display text-3xl font-medium leading-[0.98] tracking-[-0.06em] sm:text-5xl lg:text-7xl">
             Have a good problem?
           </h2>
           <p className="mt-6 max-w-md text-sm leading-6 text-muted sm:text-base sm:leading-7">
@@ -211,14 +211,14 @@ export default function CommandTerminal() {
             <EngineerPass copyStatus={copyStatus} onCopy={copyToClipboard} />
           </div>
 
-          <div className="mt-5 flex gap-6 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted">
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
             {SOCIALS.map((social) => (
               <a
                 key={social.label}
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
-                className="focus-ring inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+                className="focus-ring inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-ink"
               >
                 {social.label} <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
               </a>
@@ -226,14 +226,14 @@ export default function CommandTerminal() {
           </div>
         </div>
 
-        <div id="terminal" className="scroll-mt-24 border border-line bg-surface">
+        <div id="terminal" className="min-w-0 scroll-mt-24 border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
             <div className="flex items-center gap-2.5">
               <Terminal aria-hidden="true" className="h-4 w-4 text-accent" />
-              <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-ink">
+              <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink">
                 Studio / terminal
               </span>
-              <span className="hidden font-mono text-[0.55rem] text-muted sm:inline">
+              <span className="hidden font-mono text-[0.65rem] text-muted sm:inline">
                 LOCAL DEMO
               </span>
             </div>
@@ -241,7 +241,7 @@ export default function CommandTerminal() {
               type="button"
               aria-expanded={terminalOpen}
               onClick={() => setTerminalOpen((open) => !open)}
-              className="focus-ring font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
+              className="focus-ring min-h-10 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
             >
               {terminalOpen ? "Close" : "Open"}
             </button>
@@ -259,15 +259,15 @@ export default function CommandTerminal() {
                 <div className="p-4 sm:p-5">
                   <div
                     aria-live="polite"
-                    className="flex max-h-64 min-h-44 flex-col gap-4 overflow-y-auto border border-line bg-background p-4"
+                    className="flex max-h-64 min-h-44 min-w-0 flex-col gap-4 overflow-y-auto border border-line bg-background p-4"
                   >
                     {history.map((entry, index) => (
                       <div key={`${entry.command}-${index}`} className="font-mono text-xs leading-6">
-                        <p className="text-accent">
+                        <p className="break-words text-accent">
                           <span className="text-muted">$ </span>
                           {entry.command}
                         </p>
-                        <p className="mt-1 whitespace-pre-line text-ink/75">{entry.response}</p>
+                        <p className="mt-1 break-words whitespace-pre-wrap text-ink/75">{entry.response}</p>
                       </div>
                     ))}
                     <span className="h-4 w-2 animate-pulse bg-accent" aria-hidden="true" />
@@ -279,14 +279,14 @@ export default function CommandTerminal() {
                         key={preset}
                         type="button"
                         onClick={() => runCommand(preset)}
-                        className="focus-ring border border-line px-2.5 py-1.5 font-mono text-[0.57rem] text-muted transition-colors hover:border-accent/60 hover:text-ink"
+                        className="focus-ring min-h-10 border border-line px-2.5 py-1.5 font-mono text-[0.65rem] text-muted transition-colors hover:border-accent/60 hover:text-ink"
                       >
                         {preset}
                       </button>
                     ))}
                   </div>
 
-                  <form onSubmit={submitCommand} className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+                  <form onSubmit={submitCommand}                   className="mt-4 flex min-w-0 items-center gap-3 border-t border-line pt-4">
                     <label htmlFor="terminal-command" className="font-mono text-sm text-accent">$</label>
                     <input
                       id="terminal-command"
@@ -294,12 +294,12 @@ export default function CommandTerminal() {
                       onChange={(event) => setInput(event.target.value)}
                       autoComplete="off"
                       placeholder="Type a command…"
-                      className="min-w-0 flex-1 bg-transparent font-mono text-xs text-ink outline-none placeholder:text-muted/60"
+                      className="min-w-0 flex-1 bg-transparent font-mono text-xs text-ink outline-none placeholder:text-muted"
                     />
                     <button
                       type="submit"
                       aria-label="Run command"
-                      className="focus-ring inline-flex h-9 w-9 items-center justify-center bg-ink text-background transition-colors hover:bg-accent hover:text-white"
+                      className="focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-background transition-colors hover:bg-accent hover:text-background"
                     >
                       <Send aria-hidden="true" className="h-4 w-4" />
                     </button>
